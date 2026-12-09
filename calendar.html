@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가벼운 타이머 - 캘린더</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="clock-box">
+      <!-- 실시간 시계와 날짜 표시는 JS가 필요하므로 추후에 개발할 예정 -->
+      <p class="clock-time">HH:MM:SS</p>
+      <p class="clock-date">20nn.MM.DD</p>
+    </div>
+    <!-- 랜딩 페이지 이외에서 타이머를 표시할 영역 / 클릭 시 메인으로 복귀 -->
+    <a href="index.html" class="mini-timer-link" title="메인 타이머로 돌아가기">
+      <span class="mini-timer-value">30:00</span>
+      <span class="mini-timer-label">타이머 · 메인으로 복귀</span>
+    </a>
+  </header>
+
+  <main>
+    <nav>
+      <ul>
+        <li><a href="calendar.html" class="nav-circle active">캘린더</a></li>
+        <li><a href="memo.html" class="nav-circle">메모장</a></li>
+      </ul>
+    </nav>
+
+    <section>
+      <div class="content-card">
+        <h2>날짜별 집중 기록</h2>
+        <div class="calendar-header-nav">
+          <button type="button" id="prev-month-btn" class="small-action-btn" aria-label="이전 달">&lt;</button>
+          <p id="calendar-month-title" class="calendar-month-title">2026년 12월</p>
+          <button type="button" id="next-month-btn" class="small-action-btn" aria-label="다음 달">&gt;</button>
+        </div>
+        <table>
+          <caption id="calendar-caption">월간 일정표</caption>
+          <thead>
+            <tr>
+              <th>일</th>
+              <th>월</th>
+              <th>화</th>
+              <th>수</th>
+              <th>목</th>
+              <th>금</th>
+              <th>토</th>
+            </tr>
+          </thead>
+          <tbody id="calendar-body">
+            <!-- JS로 동적 생성 -->
+          </tbody>
+        </table>
+        <h3>선택한 날짜</h3>
+        <p id="selected-date-info">집중 시간과 일정이 여기에 표시됩니다.</p>
+        <ul id="calendar-event-list"></ul>
+        <h3>개인 일정 추가</h3>
+        <form id="calendar-form">
+          <p id="selected-event-date-label" class="selected-date-badge">선택된 날짜: 오늘</p>
+          <p><label for="event-title">일정 이름</label></p>
+          <input type="text" id="event-title" name="event-title" placeholder="일정 이름을 입력하세요">
+          <button type="submit" class="form-submit-btn">일정 추가</button>
+        </form>
+      </div>
+    </section>
+
+    <aside>
+      <ul>
+        <li><a href="todo.html" class="nav-circle">ToDo</a></li>
+        <li><a href="aboutme.html" class="nav-circle">About<br>Me</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>가벼운 타이머 · Pomodoro Focus Workspace</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가벼운 타이머 - 집중하기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="clock-box">
+      <!-- 실시간 시계와 날짜 표시는 JS가 필요하므로 추후에 개발할 예정 -->
+      <p class="clock-time">HH:MM:SS</p>
+      <p class="clock-date">20nn.MM.DD</p>
+    </div>
+    <h1 class="header-title">가벼운 타이머</h1>
+  </header>
+
+  <main>
+    <nav>
+      <ul>
+        <li><a href="calendar.html" class="nav-circle">캘린더</a></li>
+        <li><a href="memo.html" class="nav-circle">메모장</a></li>
+      </ul>
+    </nav>
+
+    <section>
+      <div class="timer-wrapper">
+        <div class="pomodoro-ring">
+          <div class="pomodoro-inner">
+            <!-- 타이머 대기/설정 화면 -->
+            <div id="timer-setup-view" class="timer-view">
+              <div class="repeat-control">
+                <span class="repeat-label">반복</span>
+                <div class="repeat-stepper">
+                  <button type="button" class="circle-arrow-btn" aria-label="반복 횟수 감소">&lt;</button>
+                  <span class="repeat-value">2</span>
+                  <button type="button" class="circle-arrow-btn" aria-label="반복 횟수 증가">&gt;</button>
+                </div>
+              </div>
+
+              <div class="dial-row">
+                <div class="dial-group">
+                  <label for="focus-length" class="dial-label">작업</label>
+                  <div class="dial-circle">
+                    <button type="button" class="chevron-btn" aria-label="작업 시간 증가">&#8963;</button>
+                    <input type="number" id="focus-length" name="focus-length" class="dial-input" value="30" min="1">
+                    <button type="button" class="chevron-btn" aria-label="작업 시간 감소">&#8964;</button>
+                  </div>
+                </div>
+
+                <div class="dial-group">
+                  <label for="break-length" class="dial-label">휴식</label>
+                  <div class="dial-circle">
+                    <button type="button" class="chevron-btn" aria-label="휴식 시간 증가">&#8963;</button>
+                    <input type="number" id="break-length" name="break-length" class="dial-input" value="5" min="1">
+                    <button type="button" class="chevron-btn" aria-label="휴식 시간 감소">&#8964;</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" id="start-btn" class="play-btn" aria-label="타이머 시작">
+                <span class="play-icon"></span>
+              </button>
+            </div>
+
+            <!-- 타이머 실행 중 화면 (진행 바 + 남은 시간 + 중지/일시정지/건너뛰기) -->
+            <div id="timer-running-view" class="timer-view timer-running-view hidden">
+              <svg class="progress-ring" viewBox="0 0 396 396" aria-hidden="true">
+                <circle class="progress-ring-track" cx="198" cy="198" r="188"></circle>
+                <circle id="progress-ring-bar" class="progress-ring-bar" cx="198" cy="198" r="188"></circle>
+              </svg>
+
+              <div class="running-content">
+                <p id="running-repeat" class="running-repeat">1/2</p>
+                <p id="running-mode" class="running-mode">작업 중</p>
+                <p id="running-time" class="running-time">00:30:00</p>
+
+                <div class="running-controls">
+                  <button type="button" id="stop-btn" class="control-icon-btn" aria-label="타이머 중지" title="타이머 중지">
+                    <span class="stop-icon"></span>
+                  </button>
+                  <button type="button" id="pause-btn" class="control-icon-btn" aria-label="일시 정지" title="일시 정지">
+                    <span id="pause-icon" class="pause-icon"></span>
+                  </button>
+                  <button type="button" id="skip-btn" class="control-icon-btn" aria-label="단계 건너뛰기" title="단계 건너뛰기">
+                    <span class="skip-icon"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <ul>
+        <li><a href="todo.html" class="nav-circle">ToDo</a></li>
+        <li><a href="aboutme.html" class="nav-circle">About<br>Me</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>가벼운 타이머 · Pomodoro Focus Workspace</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

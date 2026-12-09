@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가벼운 타이머 - AboutMe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="clock-box">
+      <!-- 실시간 시계와 날짜 표시는 JS가 필요하므로 추후에 개발할 예정 -->
+      <p class="clock-time">HH:MM:SS</p>
+      <p class="clock-date">20nn.MM.DD</p>
+    </div>
+    <!-- 랜딩 페이지 이외에서 타이머를 표시할 영역 / 클릭 시 메인으로 복귀 -->
+    <a href="index.html" class="mini-timer-link" title="메인 타이머로 돌아가기">
+      <span class="mini-timer-value">30:00</span>
+      <span class="mini-timer-label">타이머 · 메인으로 복귀</span>
+    </a>
+  </header>
+
+  <main>
+    <nav>
+      <ul>
+        <li><a href="calendar.html" class="nav-circle">캘린더</a></li>
+        <li><a href="memo.html" class="nav-circle">메모장</a></li>
+      </ul>
+    </nav>
+
+    <section>
+      <div class="content-card">
+        <h2>AboutMe</h2>
+        <div class="aboutme-profile">
+          <img src="images/profile.png" alt="전우성 프로필 카드" class="aboutme-img">
+        </div>
+        <p>소융대 자유전공 26학번 전우성입니다</p>
+        <p>
+          응용프로그램보단 램 용량 덜 먹을거 같아서 html로 구현해봤습니다
+          유니티하다가 OOM 에러 띄운게 한두번이어야지 이런
+        </p>
+      </div>
+    </section>
+
+    <aside>
+      <ul>
+        <li><a href="todo.html" class="nav-circle">ToDo</a></li>
+        <li><a href="aboutme.html" class="nav-circle active">About<br>Me</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>가벼운 타이머 · Pomodoro Focus Workspace</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
